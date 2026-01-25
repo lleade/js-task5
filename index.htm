@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>İmtahan nəticəsi</title>
+    </head>
+    <body>
+        <h2>TASK-1</h2>
+        İmtahan nəticənizi daxil edin: <input type="number" id="score" min="0" max="100" />
+        <button onclick="netice()">Yoxla</button>
+        <h1 id="result"></h1>
+
+        <h2>TASK-2</h2>
+        Bölunen ədədi daxil edin: <input type="number" id="num1" />
+        Bölən ədədi daxil edin: <input type="number" id="num2" />
+        <button onclick="yoxla()">Bölünməyi Yoxla</button>
+        <h3 id="result2"></h3>
+
+        <h2>TASK-3</h2>
+        <input type="number" id="n1" />
+        <input type="number" id="n2" />
+        <input type="number" id="n3" />
+        <button onclick="yoxla2()">Ok</button>
+        <h3 id="result3"></h3>
+
+        <h2>TASK-4</h2>
+        <input type="number" id="fib" />
+        <button onclick="fibonacci()">=</button>
+        <h3 id="result4"></h3>
+
+        <h2>TASK-5 - Kvadrat Kök Hesabla</h2>
+        Bir ədəd daxil edin: <input type="number" id="kok" />
+        <button onclick="kokHesabla()">Göndər</button>
+        <h3 id="result5"></h3>
+
+        <h2>TASK-6 - Tək və Cüt Yoxla</h2>
+        Bir ədəd daxil edin: <input type="number" id="cutTek" />
+        <button onclick="cutTekYoxla()">Göndər</button>
+        <h3 id="result6"></h3>
+
+        <script>
+            // TASK 1
+            const score = document.getElementById('score')
+            const result = document.getElementById('result')
+            
+            function netice() {
+                let bal = parseInt(score.value)
+                let qiymet = bal > 100 ? 'Ag eleme' :
+                             bal < 51 ? 'Kəsilib' :
+                             bal < 61 ? 'Normal' :
+                             bal < 71 ? 'Yaxşı' :
+                             bal < 81 ? 'Əla' : 'Super'
+                
+                let reng = bal > 100 ? 'red' :
+                           bal < 51 ? 'red' :
+                           bal < 61 ? 'orange' :
+                           bal < 71 ? 'blue' :
+                           bal < 81 ? 'green' : 'darkgreen'
+                
+                result.innerHTML = qiymet
+                result.style.color = reng
+            }
+
+            // TASK 2
+            const num1 = document.getElementById('num1')
+            const num2 = document.getElementById('num2')
+            const result2 = document.getElementById('result2')
+            
+            function yoxla() {
+                let eded1 = num1.value
+                let eded2 = num2.value
+                let mesaj = eded1 % eded2 === 0 
+                    ? `Bəli, ${eded1} ədədi ${eded2} ədədinə tam bölünür.`
+                    : `Xeyr, ${eded1} ədədi ${eded2} ədədinə tam bölünmür.`
+                
+                result2.innerHTML = mesaj
+            }
+            // TASK 3
+            const n1 = document.getElementById('n1')
+            const n2 = document.getElementById('n2')
+            const n3 = document.getElementById('n3')
+            const result3 = document.getElementById('result3')
+            
+            function yoxla2() {
+                let a = n1.value
+                let b = n2.value
+                let c = n3.value
+                
+                let znak1 = a < b ? '<' : a > b ? '>' : '='
+                let znak2 = b < c ? '<' : b > c ? '>' : '='
+                
+                result3.innerHTML = `${a} ${znak1} ${b} ${znak2} ${c}`
+            }
+            // TASK 4
+            const fib = document.getElementById('fib')
+            const result4 = document.getElementById('result4')
+            
+            function fibonacci() {
+                let n = fib.value
+                let str = ''
+                let a = 0, b = 1
+                
+                for (let i = 0; i < n; i++) {
+                    str += i === 0 ? a : ',' + a
+                    let kod = a + b
+                    a = b
+                    b = kod
+                }
+                
+                result4.innerHTML = str
+            }
+
+            // TASK 5
+            const kok = document.getElementById('kok')
+            const result5 = document.getElementById('result5')
+            
+            function kokHesabla() {
+                let eded = kok.value
+                let netice = Math.sqrt(eded)
+                
+                result5.innerHTML = `Kvadrat kök: ${netice}`
+            }
+
+            // TASK 6
+            const cutTek = document.getElementById('cutTek')
+            const result6 = document.getElementById('result6')
+            
+            function cutTekYoxla() {
+                let eded = cutTek.value
+                let mesaj = eded % 2 === 0 ? 'Cüt' : 'Tək'
+                
+                result6.innerHTML = mesaj
+            }
+        </script>
+    </body>
+</html>
